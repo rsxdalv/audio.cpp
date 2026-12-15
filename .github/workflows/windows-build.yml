@@ -52,3 +52,13 @@ jobs:
             -Preset windows-cpu-release `
             -Target audiocpp_gguf `
             -Version ci
+
+      - name: Upload Windows CPU binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: audiocpp-windows-cpu-${{ github.sha }}
+          path: |
+            build/windows-cpu-release/**/*.exe
+            build/windows-cpu-release/**/*.dll
+          if-no-files-found: error
+          retention-days: 14
